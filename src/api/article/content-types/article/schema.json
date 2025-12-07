@@ -33,9 +33,6 @@
         "audios"
       ]
     },
-    "author": {
-      "type": "string"
-    },
     "read_time_minutes": {
       "type": "string"
     },
@@ -47,6 +44,12 @@
       "relation": "oneToMany",
       "target": "api::comment.comment",
       "mappedBy": "article"
+    },
+    "author": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "user"
     }
   }
 }
